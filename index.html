@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fameleez | Where Brands Meet Right Creators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#070707',
+                        primary: '#8B5CF6', 
+                        secondary: '#7C3AED', 
+                        tertiary: '#A78BFA',
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #070707; 
+            color: white; 
+            margin: 0; 
+            overflow: hidden; 
+        }
+        
+        #fireRain { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 0; 
+            opacity: 0.4; 
+        }
+
+        .grad-text { 
+            background: linear-gradient(to right, #A78BFA, #7C3AED); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .glow-text {
+            text-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <canvas id="fireRain"></canvas>
+
+    <div class="content-wrapper">
+        
+        <div class="mb-10 reveal-top">
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.3em] text-tertiary mb-6">
+                <span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span> 
+                Working On The Site
+            </div>
+
+            <!-- LOGO SECTION (UPDATED) -->
+            <div class="flex items-center justify-center gap-3">
+                <img src="logo.jpg" 
+                     alt="Fameleez Logo" 
+                     class="w-12 h-12 object-contain rounded-lg">
+                <span class="text-2xl font-black tracking-tighter">FAMELEEZ</span>
+            </div>
+
+        </div>
+
+        <div class="reveal-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.1] mb-6 glow-text">
+                Where Brands Meet <br> 
+                <span class="grad-text">Right Creators.</span>
+            </h1>
+            
+            <p class="text-gray-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-4">
+                Premium management and ROI-driven campaigns for the elite creator economy.
+            </p>
+            
+            <p class="text-secondary font-bold text-xs uppercase tracking-[0.4em] opacity-80">
+                Launching Soon
+            </p>
+        </div>
+
+        <div class="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-4 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500 reveal-bottom">
+            <a href="https://www.instagram.com/fameleez/" target="_blank" class="hover:text-tertiary transition-colors">Instagram</a>
+            <a href="https://www.linkedin.com/in/fameleez/" target="_blank" class="hover:text-secondary transition-colors">LinkedIn</a>
+            <a href="https://wa.me/916302171499" target="_blank" class="hover:text-white transition-colors">WhatsApp</a>
+            <a href="mailto:vikas.famelee@gmail.com" class="hover:text-tertiary transition-colors">Email Us</a>
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireRain');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speed = Math.random() * 1.2 + 0.4;
+                this.color = Math.random() > 0.5 ? '#A78BFA' : '#7C3AED';
+                this.opacity = Math.random() * 0.4;
+            }
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        ScrollReveal().reveal('.reveal-top', { origin: 'top', distance: '20px', duration: 1000 });
+        ScrollReveal().reveal('.reveal-center', { scale: 0.98, opacity: 0, duration: 1200, delay: 200 });
+        ScrollReveal().reveal('.reveal-bottom', { origin: 'bottom', distance: '20px', duration: 1000, delay: 400 });
+    </script>
+
+</body>
+</html>
